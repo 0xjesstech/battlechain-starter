@@ -7,8 +7,9 @@ pragma solidity ^0.8.24;
 
 enum ChildContractScope {
     None,
-    ExistingAtTimeOfAgreement,
-    All
+    ExistingOnly,
+    All,
+    FutureOnly
 }
 
 enum IdentityRequirements {
@@ -36,15 +37,15 @@ struct Contact {
     string contact;
 }
 
-struct ScopeAccount {
-    string accountAddress;       // e.g. "0x1234..."
+struct BcAccount {
+    string accountAddress;
     ChildContractScope childContractScope;
 }
 
-struct ScopeChain {
-    string caip2ChainId;         // e.g. "eip155:627"
-    string assetRecoveryAddress; // address that receives recovered funds
-    ScopeAccount[] accounts;
+struct BcChain {
+    string assetRecoveryAddress;
+    BcAccount[] accounts;
+    string caip2ChainId;
 }
 
 struct BountyTerms {
@@ -59,7 +60,7 @@ struct BountyTerms {
 struct AgreementDetails {
     string protocolName;
     Contact[] contactDetails;
-    ScopeChain[] chains;
+    BcChain[] chains;
     BountyTerms bountyTerms;
     string agreementURI;
 }

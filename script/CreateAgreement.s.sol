@@ -8,8 +8,8 @@ import {
     ISafeHarborRegistry,
     AgreementDetails,
     Contact,
-    ScopeChain,
-    ScopeAccount,
+    BcChain,
+    BcAccount,
     BountyTerms,
     ChildContractScope,
     IdentityRequirements
@@ -46,17 +46,17 @@ contract CreateAgreement is Script {
         });
 
         // ── Scope: put VulnerableVault in scope on BattleChain ─────────────
-        ScopeAccount[] memory accounts = new ScopeAccount[](1);
-        accounts[0] = ScopeAccount({
+        BcAccount[] memory accounts = new BcAccount[](1);
+        accounts[0] = BcAccount({
             accountAddress:    vm.toString(vault),
             childContractScope: ChildContractScope.All
         });
 
-        ScopeChain[] memory chains = new ScopeChain[](1);
-        chains[0] = ScopeChain({
-            caip2ChainId:         BATTLECHAIN_CAIP2,
+        BcChain[] memory chains = new BcChain[](1);
+        chains[0] = BcChain({
             assetRecoveryAddress: vm.toString(deployer), // recovered funds go back to deployer
-            accounts:             accounts
+            accounts:             accounts,
+            caip2ChainId:         BATTLECHAIN_CAIP2
         });
 
         // ── Bounty terms ───────────────────────────────────────────────────
